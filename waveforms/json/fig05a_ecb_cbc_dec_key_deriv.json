@@ -1,0 +1,71 @@
+{
+  "head": {
+    "text": "图 5A：ECB / CBC 解密模式 —— 第 1 段：密钥派生阶段（MODE=0x1）",
+    "tock": 0
+  },
+  "config": {
+    "hscale": 1.45
+  },
+  "signal": [
+    {
+      "name": "阶段划分",
+      "wave": "4.....5|53....",
+      "data": [
+        "配置密钥派生 (MODE=0x1)",
+        "派生(13/17)",
+        "完",
+        "结束 & 清CCF"
+      ]
+    },
+    {
+      "name": "aes_hclk",
+      "wave": "p......|p....."
+    },
+    {
+      "name": "AHB_Access",
+      "wave": "4.2.4.9|9...3.",
+      "data": [
+        "W:CR(MODE=1,\nKS,DT,KMOD)",
+        "W:KEYR\n0..3/7",
+        "W:CR\nEN=1",
+        "轮询",
+        "轮询 R:ISR ...",
+        "W:ICR\n(CCF=1)"
+      ]
+    },
+    {
+      "name": "KEYVALID (SR)",
+      "wave": "0..1...|......"
+    },
+    {
+      "name": "EN (CR)",
+      "wave": "0...1..|10....",
+      "node": ".........a...."
+    },
+    {
+      "name": "BUSY (SR)",
+      "wave": "0...1..|10...."
+    },
+    {
+      "name": "CCF (ISR)",
+      "wave": "0......|01..0.",
+      "node": ".........b...."
+    },
+    {
+      "name": "核心内部密钥",
+      "wave": "9..2...|23....",
+      "data": [
+        "未就绪",
+        "原始主密钥 K",
+        "派生中",
+        "已派生末轮解密密钥 K_dec 就绪"
+      ]
+    }
+  ],
+  "edge": [
+    "a~>b 硬件自动清零 EN!"
+  ],
+  "foot": {
+    "text": "说明: 1. 本 RTL 实测派生 BUSY=1 延迟: 13 clk (128-bit) / 17 clk (256-bit)（RM0481 手册标称 59/82 clk）。\n2. 此阶段 CHMOD[2:0] 无关，DMAINEN/DMAOUTEN 置 1 无效，RWEIF 无意义，不访问 DINR/DOUTR。"
+  }
+}

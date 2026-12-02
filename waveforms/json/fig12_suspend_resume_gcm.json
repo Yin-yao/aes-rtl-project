@@ -1,0 +1,80 @@
+{
+  "head": {
+    "text": "图 12：挂起与恢复时序（Suspend / Resume，以 GCM 加密 Payload 阶段为例，仅 CPU 模式）",
+    "tock": 0
+  },
+  "config": {
+    "hscale": 1.3
+  },
+  "signal": [
+    {
+      "name": "阶段划分",
+      "wave": "7.........4|43........",
+      "data": [
+        "(1) 挂起消息1 (GCM加密Payload)",
+        "(2) 消息2",
+        "完",
+        "(3) 恢复消息1并续算"
+      ]
+    },
+    {
+      "name": "aes_hclk",
+      "wave": "p..........|p........."
+    },
+    {
+      "name": "AHB_Access",
+      "wave": "3497.644..9|97.64.42..",
+      "data": [
+        "R:DOUT\n末块",
+        "W:ICR\nCCF=1",
+        "等BUSY\n==0!",
+        "R:SUSPR\n0..7存RAM",
+        "R:IVR\n0..3",
+        "W:CR\nEN=0",
+        "消息2\n配置/运行",
+        "运行",
+        "消息2\nEN=0",
+        "W:SUSPR\n回写",
+        "W:IVR\n回写",
+        "恢复CR&\nKEYRx",
+        "W:CR\nEN=1",
+        "W:DINR\n续算"
+      ],
+      "node": "...b.................."
+    },
+    {
+      "name": "EN (CR)",
+      "wave": "1.....01...|0.....1..."
+    },
+    {
+      "name": "CCF (ISR)",
+      "wave": "10.........|.........."
+    },
+    {
+      "name": "BUSY (SR)",
+      "wave": "0......1...|0........1",
+      "node": "..a..................."
+    },
+    {
+      "name": "AES_SUSPR0..7",
+      "wave": "7.....94...|97........",
+      "data": [
+        "消息1内部状态有效",
+        "清0",
+        "消息2使用",
+        "清0",
+        "恢复消息1内部状态(EN=0下回写)"
+      ]
+    },
+    {
+      "name": "KEYVALID (SR)",
+      "wave": "1..........|....0.1..."
+    }
+  ],
+  "edge": [
+    "a~>b 本RTL串行完成GHASH后才置CCF(此时BUSY已为0)，软件仍按RM0481确认BUSY=0后读SUSPR!"
+  ],
+  "foot": {
+    "text": "说明: 1. 清 EN 自动清零 AES_SUSPRx；ECB/CBC/CTR 挂起不使用 SUSPRx，CBC/CTR 需保存恢复 IVRx，ECB/CBC 解密恢复需重做密钥派生。\n2. 若消息1使用共享密钥 (KMOD=0x2)，恢复时在 EN=0 下写 KMOD=0x2 可自动清 KEYVALID 并重触发 SAES 硬件密钥加载。"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "head": {
+    "text": "图 8：GMAC 认证模式时序（CHMOD=0x3，Init -> Header -> Final，省略 Payload）",
+    "tock": 0
+  },
+  "config": {
+    "hscale": 1.35
+  },
+  "signal": [
+    {
+      "name": "阶段划分",
+      "wave": "45|542.5|542.5|53.",
+      "data": [
+        "Init",
+        "H",
+        "完",
+        "Hdr",
+        "AAD块",
+        "18",
+        "完",
+        "Fin",
+        "长度块",
+        "31/35",
+        "完",
+        "读Tag&关"
+      ]
+    },
+    {
+      "name": "aes_hclk",
+      "wave": "p.|p....|p....|p.."
+    },
+    {
+      "name": "AHB_Access",
+      "wave": "49|942.9|942.9|934",
+      "data": [
+        "CR,IV\nKEY,EN",
+        "H算",
+        "清CCF",
+        "PH=1\nEN=1",
+        "DINRx4\nAAD1..n",
+        "18",
+        "清CCF\n(不读)",
+        "PH=3\nEN=1",
+        "DINR:LenA64\n|| [0]64",
+        "轮询",
+        "完",
+        "R:DOUTR\nTag",
+        "W:CR\nEN=0"
+      ],
+      "node": "..........a......."
+    },
+    {
+      "name": "GCMPH[1:0]",
+      "wave": "6.|66...|64...|4..",
+      "data": [
+        "0x0(Init)",
+        "完",
+        "0x1 (Header Phase)",
+        "完",
+        "0x3 (Final, 跳过 0x2!)",
+        "完"
+      ]
+    },
+    {
+      "name": "EN (CR)",
+      "wave": "01|101..|.....|..0",
+      "node": "...c......b......."
+    },
+    {
+      "name": "BUSY (SR)",
+      "wave": "01|10..1|10..1|10."
+    },
+    {
+      "name": "CCF (ISR)",
+      "wave": "0.|010..|010..|010"
+    }
+  ],
+  "edge": [
+    "a~>b 切换至 Final 期间保持 EN=1!"
+  ],
+  "foot": {
+    "text": "说明: GMAC 等效于无 Payload 的 GCM (Len(C)=0)，Init 结束自动清 EN；Header 切 Final 期间严禁清 EN。本 RTL 实测各段 BUSY=1 延迟: Init 13/17 clk、Header 18 clk、Final 31/35 clk（RM0481 标称 64/88、35、59/75 clk）。"
+  }
+}

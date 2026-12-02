@@ -1,0 +1,85 @@
+{
+  "head": {
+    "text": "图 3：AHB 总线写 AES_DINR 等待周期插入与非法总线访问响应",
+    "tock": 0
+  },
+  "config": {
+    "hscale": 1.4
+  },
+  "signal": [
+    {
+      "name": "阶段划分",
+      "wave": "4.......8...",
+      "data": [
+        "合法 32-bit 单次连续写 AES_DINR (0 等待周期)",
+        "非法访问"
+      ]
+    },
+    {
+      "name": "aes_hclk",
+      "wave": "p..........."
+    },
+    {
+      "name": "AHB_Addr/Type",
+      "wave": "4444.9..8.9.",
+      "data": [
+        "W32:DINR",
+        "W32:DINR",
+        "W32:DINR",
+        "W32:DINR",
+        "Idle",
+        "W16/Burst:CR",
+        "Idle"
+      ]
+    },
+    {
+      "name": "AHB_WDATA",
+      "wave": "933339..8.9.",
+      "data": [
+        "-",
+        "W3",
+        "W2",
+        "W1",
+        "W0",
+        "Idle",
+        "illegal",
+        "Idle"
+      ]
+    },
+    {
+      "name": "AHB_HREADYOUT",
+      "wave": "111111110111",
+      "node": ".a......b..."
+    },
+    {
+      "name": "AHB_HRESP",
+      "wave": "3.......8.3.",
+      "data": [
+        "OKAY",
+        "ERROR",
+        "OKAY"
+      ],
+      "node": "........c..."
+    },
+    {
+      "name": "内部输入缓冲",
+      "wave": "9666659.3...",
+      "data": [
+        "Idle",
+        "存W3",
+        "存W2",
+        "存W1",
+        "存W0",
+        "启动核",
+        "Idle",
+        "写被屏蔽(原值受保护)"
+      ]
+    }
+  ],
+  "edge": [
+    "b->c 非32-bit或Burst触发2周期AHB ERROR"
+  ],
+  "foot": {
+    "text": "说明: 1. RM0481 允许最多 3 个等待周期；本 RTL 寄存器堆单拍就绪（m_reg_ready=1），连续写 AES_DINR 为 0 等待周期（满足 <=3 周期规范）。\n2. 任何非 32-bit（HSIZE!=2）、Burst 或非对齐访问均触发 2 周期 AHB ERROR（ST_ERR1/ST_ERR2），且误差周期屏蔽写使能以保护寄存器。"
+  }
+}

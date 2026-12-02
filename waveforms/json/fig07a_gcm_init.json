@@ -1,0 +1,78 @@
+{
+  "head": {
+    "text": "图 7A：GCM 模式 —— 第 1 段：Initialization 阶段（GCMPH=0x0，计算哈希子密钥 H）",
+    "tock": 0
+  },
+  "config": {
+    "hscale": 1.4
+  },
+  "signal": [
+    {
+      "name": "阶段划分",
+      "wave": "4.....5|53....",
+      "data": [
+        "配置 GCM Init (GCMPH=0x0)",
+        "算H(13/17)",
+        "完",
+        "清 CCF"
+      ]
+    },
+    {
+      "name": "aes_hclk",
+      "wave": "p......|p....."
+    },
+    {
+      "name": "AHB_Access",
+      "wave": "4.64.49|9...3.",
+      "data": [
+        "W:CR(CHMOD=3,\nMODE=0/2,PH=0)",
+        "IVR0\n=0x02",
+        "W:KEYR\n0..3/7",
+        "EN=1",
+        "轮询",
+        "轮询 R:ISR ...",
+        "W:ICR\n(CCF=1)"
+      ]
+    },
+    {
+      "name": "GCMPH[1:0]",
+      "wave": "6......|......",
+      "data": [
+        "0x0 (Initialization)"
+      ]
+    },
+    {
+      "name": "KEYVALID (SR)",
+      "wave": "0....1.|......"
+    },
+    {
+      "name": "EN (CR)",
+      "wave": "0.....1|10....",
+      "node": ".........a...."
+    },
+    {
+      "name": "BUSY (SR)",
+      "wave": "0.....1|10...."
+    },
+    {
+      "name": "CCF (ISR)",
+      "wave": "0......|01..0.",
+      "node": ".........b...."
+    },
+    {
+      "name": "内部 H 寄存器",
+      "wave": "9......|93....",
+      "data": [
+        "未就绪",
+        "算H",
+        "H = AES_Enc(0^128) 已锁存"
+      ]
+    }
+  ],
+  "edge": [
+    "a~>b 硬件自动清零 EN!"
+  ],
+  "foot": {
+    "text": "说明: 1. 严禁设置 MODE[1:0]=0x1。Init 阶段不写 AES_DINR，也不读 AES_DOUTR。\n2. 本 RTL 实测 BUSY=1 延迟: 13 clk (128-bit) / 17 clk (256-bit)（RM0481 手册标称 64/88 clk）。"
+  }
+}

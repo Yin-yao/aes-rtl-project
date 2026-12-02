@@ -1,0 +1,73 @@
+{
+  "head": {
+    "text": "图 1：初始化、复位与普通模式密钥加载（KMOD=0x0，128-bit 升序加载与 EN 门控）",
+    "tock": 0
+  },
+  "config": {
+    "hscale": 1.35
+  },
+  "signal": [
+    {
+      "name": "阶段划分",
+      "wave": "2.4...2.........4.",
+      "data": [
+        "复位",
+        "配置CR(先设KEYSIZE)",
+        "128-bit 密钥升序加载 (KEYR0..3)",
+        "使能"
+      ]
+    },
+    {
+      "name": "aes_hclk",
+      "wave": "p................."
+    },
+    {
+      "name": "rst_n (低有效)",
+      "wave": "01................"
+    },
+    {
+      "name": "AHB_Access",
+      "wave": "9.4...2.2.8.2.2.3.",
+      "data": [
+        "Idle",
+        "W:CR(KS=0,\nKMOD=0,EN=0)",
+        "W:KEYR0",
+        "W:KEYR1",
+        "W:CR(EN=1)\n被忽略!",
+        "W:KEYR2",
+        "W:KEYR3",
+        "W:CR(EN=1)\n成功!"
+      ],
+      "node": "..........a......."
+    },
+    {
+      "name": "KEYSIZE",
+      "wave": "0................."
+    },
+    {
+      "name": "KEYVALID (SR)",
+      "wave": "0...............1.",
+      "node": "................c."
+    },
+    {
+      "name": "EN (CR)",
+      "wave": "0................1",
+      "node": "..........b......d"
+    },
+    {
+      "name": "BUSY (SR)",
+      "wave": "0................."
+    },
+    {
+      "name": "KEIF (ISR)",
+      "wave": "0................."
+    }
+  ],
+  "edge": [
+    "a~>b KEYVALID=0 期间写 EN=1 无效",
+    "c->d 写完末字 KEYVALID=1 后才可置 EN"
+  ],
+  "foot": {
+    "text": "说明: 1. rst_n 对应 RM0481 RCC 硬件复位（低有效异步复位、同步释放）；写 AES_KEYR0..3 (或降序 KEYR3..0；256-bit 为 0..7 或 7..0)，写首个字清 KEYVALID，写末字置 KEYVALID=1。\n2. 在 KEYVALID=0 期间尝试置位 EN=1 不会生效；仅当 KEYVALID=1 后写 EN=1 才真正使能 AES。"
+  }
+}

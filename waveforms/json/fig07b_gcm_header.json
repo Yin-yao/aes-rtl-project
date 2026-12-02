@@ -1,0 +1,76 @@
+{
+  "head": {
+    "text": "图 7B：GCM 模式 —— 第 2 段：Header（AAD）阶段（GCMPH=0x1）",
+    "tock": 0
+  },
+  "config": {
+    "hscale": 1.35
+  },
+  "signal": [
+    {
+      "name": "阶段划分",
+      "wave": "4.2.5.|542.5.|54.",
+      "data": [
+        "启动Header",
+        "AAD块1输入",
+        "GHASH(18)",
+        "完",
+        "清CCF",
+        "末AAD(补0)",
+        "GHASH(18)",
+        "完",
+        "清CCF"
+      ]
+    },
+    {
+      "name": "aes_hclk",
+      "wave": "p.....|p.....|p.."
+    },
+    {
+      "name": "AHB_Access",
+      "wave": "442.9.|942.9.|94.",
+      "data": [
+        "PH=1",
+        "EN=1",
+        "W:DINR x4\nAAD_0",
+        "轮询",
+        "轮询",
+        "W:ICR\nCCF=1",
+        "W:DINR x4\nAAD_last+0",
+        "轮询",
+        "轮询",
+        "W:ICR\nCCF=1"
+      ]
+    },
+    {
+      "name": "GCMPH[1:0]",
+      "wave": "46....|......|...",
+      "data": [
+        "0",
+        "0x1 (Header Phase)"
+      ]
+    },
+    {
+      "name": "EN (CR)",
+      "wave": "01....|......|..."
+    },
+    {
+      "name": "BUSY (SR)",
+      "wave": "0...1.|10..1.|10."
+    },
+    {
+      "name": "CCF (ISR)",
+      "wave": "0.....|010...|010"
+    },
+    {
+      "name": "AES_DOUTR",
+      "wave": "8.....|......|...",
+      "data": [
+        "Header 阶段全程不读 AES_DOUTR (误读会触发 RDERRF!)"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "说明: 1. Header 阶段固定 BUSY=1 延迟 18 clk/块 (128-bit 与 256-bit 密钥相同；RM0481 手册标称 35 clk)；NPBLB[3:0] 在 Header 阶段不使用。\n2. 离开 Header 阶段进入 Payload 或 Final 阶段时，绝对不可清零 EN！"
+  }
+}

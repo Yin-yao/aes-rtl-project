@@ -1,0 +1,77 @@
+{
+  "head": {
+    "text": "图 13A：异常波形 —— 读/写时序错误（RDERRF / WRERRF）及其恢复",
+    "tock": 0
+  },
+  "config": {
+    "hscale": 1.35
+  },
+  "signal": [
+    {
+      "name": "阶段划分",
+      "wave": "48.48.5|53..4...",
+      "data": [
+        "入",
+        "误读DOUTR",
+        "入",
+        "误写DINR",
+        "算",
+        "完",
+        "正常输出",
+        "软件清错误"
+      ]
+    },
+    {
+      "name": "aes_hclk",
+      "wave": "p......|p......."
+    },
+    {
+      "name": "AHB_Access",
+      "wave": "28.28.9|93.44...",
+      "data": [
+        "DINR\nW3",
+        "R:DOUTR->0\n(非法读!)",
+        "DINR\nW2..0",
+        "W:DINR忽略\n(非法写!)",
+        "计算",
+        "继续",
+        "R:DOUTR x4\n正确结果!",
+        "ICR\nCCF",
+        "W:ICR\n(RWEIF=1)"
+      ]
+    },
+    {
+      "name": "BUSY (SR)",
+      "wave": "0...1..|10......"
+    },
+    {
+      "name": "RDERRF (SR)",
+      "wave": "01.....|.....0.."
+    },
+    {
+      "name": "WRERRF (SR)",
+      "wave": "0...1..|.....0.."
+    },
+    {
+      "name": "RWEIF (ISR)",
+      "wave": "01.....|.....0..",
+      "node": ".a...........c.."
+    },
+    {
+      "name": "aes_it(RWEIE=1)",
+      "wave": "01.....|.....0..",
+      "node": ".b...........d.."
+    },
+    {
+      "name": "CCF (ISR)",
+      "wave": "0......|01..0..."
+    }
+  ],
+  "edge": [
+    "a->b 镜像置位并触发中断(计算不中断)",
+    "c->d 写RWEIF=1一并清除"
+  ],
+  "foot": {
+    "text": "说明: 1. RDERRF 与 WRERRF 发生时 AES 不会被禁用，计算照常完成并产出正确结果。\n2. 写 AES_ICR.RWEIF=1 会同时清除 RWEIF、RDERRF 与 WRERRF，并撤销对应的中断请求。"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "head": {
+    "text": "图 9B：CCM 模式 —— 第 3 段与第 4 段：Payload（GCMPH=0x2）+ Final（GCMPH=0x3）",
+    "tock": 0
+  },
+  "config": {
+    "hscale": 1.3
+  },
+  "signal": [
+    {
+      "name": "阶段划分",
+      "wave": "42.5.|53.72.5|53.45|53.",
+      "data": [
+        "Pay",
+        "块1输入",
+        "26/34",
+        "完",
+        "块1输出",
+        "NPBLB",
+        "末块",
+        "26/34",
+        "完",
+        "末块输出",
+        "切Final(免DINR)",
+        "13/17",
+        "完",
+        "读EncTAG&关"
+      ]
+    },
+    {
+      "name": "aes_hclk",
+      "wave": "p....|p......|p....|p.."
+    },
+    {
+      "name": "AHB_Access",
+      "wave": "42.9.|93472.9|93449|934",
+      "data": [
+        "CR\nPH=2",
+        "DINRx4\nP1/C1",
+        "轮询",
+        "轮询",
+        "DOUT\nC1/P1",
+        "ICR\nCCF",
+        "CR\nNPBLB",
+        "DINR\n末块",
+        "轮询",
+        "轮询",
+        "R:DOUT\n末块x4",
+        "ICR\nCCF",
+        "W:CR(PH=3)\n免写DINR!",
+        "轮询",
+        "轮询",
+        "DOUTR\nEncTAG",
+        "ICR&\nEN=0"
+      ],
+      "node": ".................a....."
+    },
+    {
+      "name": "GCMPH[1:0]",
+      "wave": "6....|.......|...4.|...",
+      "data": [
+        "0x2 (CCM Payload Phase)",
+        "0x3 (CCM Final Phase)"
+      ]
+    },
+    {
+      "name": "NPBLB[3:0]",
+      "wave": "9....|...7...|.....|...",
+      "data": [
+        "0x0",
+        "0x1..0xF (仅CCM解密非满16B末块)"
+      ]
+    },
+    {
+      "name": "EN (CR)",
+      "wave": "1....|.......|.....|..0"
+    },
+    {
+      "name": "BUSY (SR)",
+      "wave": "0..1.|10....1|10..1|10.",
+      "node": "..................b...."
+    },
+    {
+      "name": "CCF (ISR)",
+      "wave": "0....|01.0...|010..|010"
+    }
+  ],
+  "edge": [
+    "a~>b 读完末块DOUTR回到输入态后，写GCMPH=3直接触发Final计算!"
+  ],
+  "foot": {
+    "text": "说明: 1. 本 RTL 实测 BUSY=1 延迟: CCM Payload 26/34 clk（RM0481 标称 114/162 clk），Final 13/17 clk（RM0481 标称 58/82 clk）；Payload 末块必须读完 DOUTR x4 后再写 GCMPH=3。\n2. CCM 解密前需剥离密文尾部的 Len(T) 字节加密标签；读出 EncTAG (经 Swap) 后由软件按 Len(T) 掩码比对。"
+  }
+}

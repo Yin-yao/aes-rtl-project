@@ -1,0 +1,22 @@
+# Nested independent Git repositories
+/rtl-skills-zh/
+/verdi_bridge/
+
+# Simulation build & waveform artifacts (keep *.log per user preference)
+*.vvp
+*.out
+*.vcd
+*.fst
+*.fsdb
+*.wlf
+*.shm/
+simv
+simv.daidir/
+csrc/
+
+# OS & editor temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~

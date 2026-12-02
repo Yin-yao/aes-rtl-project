@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1371" height="524" viewBox="0 0 1371 524">
+<defs>
+    <style>
+      .wd-title { font: 700 15px 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Segoe UI', Consolas, monospace, sans-serif; fill: #0F172A; }
+      .wd-tock  { font: 500 10.5px 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Segoe UI', Consolas, monospace, sans-serif; fill: #64748B; }
+      .wd-name  { font: 600 12.5px 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Segoe UI', Consolas, monospace, sans-serif; fill: #1E293B; }
+      .wd-grp   { font: 600 11px 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Segoe UI', Consolas, monospace, sans-serif; fill: #475569; }
+      .wd-foot  { font: 400 11.5px 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Segoe UI', Consolas, monospace, sans-serif; fill: #475569; }
+      .wd-edge  { font: 600 10.5px 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Segoe UI', Consolas, monospace, sans-serif; fill: #B91C1C; }
+      .wd-grid  { stroke: #E2E8F0; stroke-width: 1; stroke-dasharray: 2,3; }
+      .wd-wire  { fill: none; stroke: #0F172A; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+      .wd-clk   { fill: none; stroke: #0F172A; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+      .wd-z     { fill: none; stroke: #0284C7; stroke-width: 1.6; }
+    </style>
+    <pattern id="wd-hatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#F1F5F9"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#94A3B8" stroke-width="1.6"/>
+    </pattern>
+    <marker id="wd-arrow-end" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="wd-clk-up" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 1 7 L 4 1 L 7 7 z" fill="#0F172A"/>
+    </marker>
+    <marker id="wd-clk-dn" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 1 1 L 4 7 L 7 1 z" fill="#0F172A"/>
+    </marker>
+  </defs>
+<rect x="0" y="0" width="1371" height="524" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="20" y="25" class="wd-title">图 2：SAES 共享密钥硬件加载时序（KMOD=0x2，正常完成 vs. 错误分支）</text>
+<line x1="20" y1="34" x2="1347" y2="34" stroke="#E2E8F0" stroke-width="1"/>
+<text x="215.5" y="47" text-anchor="middle" class="wd-tock">0</text>
+<text x="288.5" y="47" text-anchor="middle" class="wd-tock">1</text>
+<text x="361.5" y="47" text-anchor="middle" class="wd-tock">2</text>
+<text x="434.5" y="47" text-anchor="middle" class="wd-tock">3</text>
+<text x="507.5" y="47" text-anchor="middle" class="wd-tock">4</text>
+<text x="580.5" y="47" text-anchor="middle" class="wd-tock">5</text>
+<text x="653.5" y="47" text-anchor="middle" class="wd-tock">6</text>
+<text x="726.5" y="47" text-anchor="middle" class="wd-tock">7</text>
+<text x="799.5" y="47" text-anchor="middle" class="wd-tock">8</text>
+<text x="872.5" y="47" text-anchor="middle" class="wd-tock">9</text>
+<text x="945.5" y="47" text-anchor="middle" class="wd-tock">10</text>
+<text x="1018.5" y="47" text-anchor="middle" class="wd-tock">11</text>
+<text x="1091.5" y="47" text-anchor="middle" class="wd-tock">12</text>
+<text x="1164.5" y="47" text-anchor="middle" class="wd-tock">13</text>
+<text x="1237.5" y="47" text-anchor="middle" class="wd-tock">14</text>
+<text x="1310.5" y="47" text-anchor="middle" class="wd-tock">15</text>
+<line x1="179" y1="52" x2="179" y2="470" class="wd-grid"/>
+<line x1="252" y1="52" x2="252" y2="470" class="wd-grid"/>
+<line x1="325" y1="52" x2="325" y2="470" class="wd-grid"/>
+<line x1="398" y1="52" x2="398" y2="470" class="wd-grid"/>
+<line x1="471" y1="52" x2="471" y2="470" class="wd-grid"/>
+<line x1="544" y1="52" x2="544" y2="470" class="wd-grid"/>
+<line x1="617" y1="52" x2="617" y2="470" class="wd-grid"/>
+<line x1="690" y1="52" x2="690" y2="470" class="wd-grid"/>
+<line x1="763" y1="52" x2="763" y2="470" class="wd-grid"/>
+<line x1="836" y1="52" x2="836" y2="470" class="wd-grid"/>
+<line x1="909" y1="52" x2="909" y2="470" class="wd-grid"/>
+<line x1="982" y1="52" x2="982" y2="470" class="wd-grid"/>
+<line x1="1055" y1="52" x2="1055" y2="470" class="wd-grid"/>
+<line x1="1128" y1="52" x2="1128" y2="470" class="wd-grid"/>
+<line x1="1201" y1="52" x2="1201" y2="470" class="wd-grid"/>
+<line x1="1274" y1="52" x2="1274" y2="470" class="wd-grid"/>
+<line x1="1347" y1="52" x2="1347" y2="470" class="wd-grid"/>
+<path d="M 36 284 L 30 284 L 30 352 L 36 352" fill="none" stroke="#64748B" stroke-width="1.4"/>
+<text x="23" y="318" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 23 318)" class="wd-grp">正常分支</text>
+<path d="M 36 360 L 30 360 L 30 466 L 36 466" fill="none" stroke="#64748B" stroke-width="1.4"/>
+<text x="23" y="413" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 23 413)" class="wd-grp">异常分支</text>
+<text x="169" y="75" text-anchor="end" class="wd-name">阶段划分</text>
+<polygon points="183,60 467,60 471,71 467,82 183,82 179,71" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="325" y="74.85" text-anchor="middle" style="font: 600 11px 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Segoe UI', Consolas, monospace, sans-serif; fill: #1E3A8A;">配置 KMOD=0x2</text>
+<polygon points="475,60 686,60 690,71 686,82 475,82 471,71" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="580.5" y="74.85" text-anchor="middle" style="font: 600 11px 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Segoe UI', Consolas, monospace, sans-serif; fill: #4C1D95;">硬件从 SAES 搬运</text>
+<rect x="690" y="60" width="73" height="22" fill="#EDE9FE"/><line x1="690" y1="60" x2="763" y2="60" stroke="#7C3AED" stroke-width="1.5"/><line x1="690" y1="82" x2="763" y2="82" stroke="#7C3AED" stroke-width="1.5"/>
+<polygon points="767,60 905,60 909,71 905,82 767,82 763,71" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="836" y="74.85" text-anchor="middle" style="font: 600 11px 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Segoe UI', Consolas, monospace, sans-serif; fill: #4C1D95;">搬运完</text>
+<polygon points="913,60 1343,60 1347,71 1343,82 913,82 909,71" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1128" y="74.85" text-anchor="middle" style="font: 600 11px 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Segoe UI', Consolas, monospace, sans-serif; fill: #14532D;">加载完成(可切KMOD=0)</text>
+<path d="M 722 56 Q 718 63.5 722 71 Q 726 78.5 722 86 L 729 86 Q 733 78.5 729 71 Q 725 63.5 729 56 Z" fill="#FFFFFF"/>
+<path d="M 722 56 Q 718 63.5 722 71 Q 726 78.5 722 86" fill="none" stroke="#475569" stroke-width="1.4"/>
+<path d="M 729 56 Q 725 63.5 729 71 Q 733 78.5 729 86" fill="none" stroke="#475569" stroke-width="1.4"/>
+<rect x="179" y="90" width="1168" height="38" fill="#F8FAFC" opacity="0.55"/>
+<text x="169" y="113" text-anchor="end" class="wd-name">aes_hclk</text>
+<polyline points="179,120 179,98 215.5,98 215.5,120 252,120" class="wd-clk"/>
+<polyline points="252,120 252,98 288.5,98 288.5,120 325,120" class="wd-clk"/>
+<polyline points="325,120 325,98 361.5,98 361.5,120 398,120" class="wd-clk"/>
+<polyline points="398,120 398,98 434.5,98 434.5,120 471,120" class="wd-clk"/>
+<polyline points="471,120 471,98 507.5,98 507.5,120 544,120" class="wd-clk"/>
+<polyline points="544,120 544,98 580.5,98 580.5,120 617,120" class="wd-clk"/>
+<polyline points="617,120 617,98 653.5,98 653.5,120 690,120" class="wd-clk"/>
+<line x1="690" y1="120" x2="763" y2="120" class="wd-wire"/>
+<polyline points="763,120 763,98 799.5,98 799.5,120 836,120" class="wd-clk"/>
+<polyline points="836,120 836,98 872.5,98 872.5,120 909,120" class="wd-clk"/>
+<polyline points="909,120 909,98 945.5,98 945.5,120 982,120" class="wd-clk"/>
+<polyline points="982,120 982,98 1018.5,98 1018.5,120 1055,120" class="wd-clk"/>
+<polyline points="1055,120 1055,98 1091.5,98 1091.5,120 1128,120" class="wd-clk"/>
+<polyline points="1128,120 1128,98 1164.5,98 1164.5,120 1201,120" class="wd-clk"/>
+<polyline points="1201,120 1201,98 1237.5,98 1237.5,120 1274,120" class="wd-clk"/>
+<polyline points="1274,120 1274,98 1310.5,98 1310.5,120 1347,120" class="wd-clk"/>
+<path d="M 722 94 Q 718 101.5 722 109 Q 726 116.5 722 124 L 729 124 Q 733 116.5 729 109 Q 725 101.5 729 94 Z" fill="#FFFFFF"/>
+<path d="M 722 94 Q 718 101.5 722 109 Q 726 116.5 722 124" fill="none" stroke="#475569" stroke-width="1.4"/>
+<path d="M 729 94 Q 725 101.5 729 109 Q 733 116.5 729 124" fill="none" stroke="#475569" stroke-width="1.4"/>
+<text x="169" y="151" text-anchor="end" class="wd-name">AHB_Access</text>
+<polygon points="183,136 467,136 471,147 467,158 183,158 179,147" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="325" y="144.16400000000002" text-anchor="middle" style="font: 600 10.2px 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Segoe UI', Consolas, monospace, sans-serif; fill: #1E3A8A;">W:CR(KEYSIZE,</text><text x="325" y="156.364" text-anchor="middle" style="font: 600 10.2px 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Segoe UI', Consolas, monospace, sans-serif; fill: #1E3A8A;">KMOD=0x2)</text>
+<polygon points="475,136 686,136 690,147 686,158 475,158 471,147" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="580.5" y="150.85" text-anchor="middle" style="font: 600 11px 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Segoe UI', Consolas, monospace, sans-serif; fill: #1E293B;">轮询 R:SR ...</text>
+<rect x="690" y="136" width="73" height="22" fill="#E2E8F0"/><line x1="690" y1="136" x2="763" y2="136" stroke="#64748B" stroke-width="1.5"/><line x1="690" y1="158" x2="763" y2="158" stroke="#64748B" stroke-width="1.5"/>
+<polygon points="767,136 905,136 909,147 905,158 767,158 763,147" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="836" y="150.85" text-anchor="middle" style="font: 600 11px 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Segoe UI', Consolas, monospace, sans-serif; fill: #1E293B;">轮询</text>
+<polygon points="913,136 1124,136 1128,147 1124,158 913,158 909,147" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1018.5" y="150.85" text-anchor="middle" style="font: 600 11px 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Segoe UI', Consolas, monospace, sans-serif; fill: #14532D;">R:SR-&gt;KV=1</text>
+<polygon points="1132,136 1343,136 1347,147 1343,158 1132,158 1128,147" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1237.5" y="144.16400000000002" text-anchor="middle" style="font: 600 10.2px 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Segoe UI', Consolas, monospace, sans-serif; fill: #1E3A8A;">W:CR(KMOD=0,</text><text x="1237.5" y="156.364" text-anchor="middle" style="font: 600 10.2px 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Segoe UI', Consolas, monospace, sans-serif; fill: #1E3A8A;">EN=1)</text>
+<path d="M 722 132 Q 718 139.5 722 147 Q 726 154.5 722 162 L 729 162 Q 733 154.5 729 147 Q 725 139.5 729 132 Z" fill="#FFFFFF"/>
+<path d="M 722 132 Q 718 139.5 722 147 Q 726 154.5 722 162" fill="none" stroke="#475569" stroke-width="1.4"/>
+<path d="M 729 132 Q 725 139.5 729 147 Q 733 154.5 729 162" fill="none" stroke="#475569" stroke-width="1.4"/>
+<rect x="179" y="166" width="1168" height="38" fill="#F8FAFC" opacity="0.55"/>
+<text x="169" y="189" text-anchor="end" class="wd-name">SharedKeyBus</text>
+<polygon points="183,174 467,174 471,185 467,196 183,196 179,185" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="325" y="188.85" text-anchor="middle" style="font: 600 11px 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Segoe UI', Consolas, monospace, sans-serif; fill: #1E293B;">Idle</text>
+<polygon points="475,174 686,174 690,185 686,196 475,196 471,185" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="580.5" y="188.85" text-anchor="middle" style="font: 600 11px 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Segoe UI', Consolas, monospace, sans-serif; fill: #134E4A;">SAES_KEYRx ==&gt;</text>
+<rect x="690" y="174" width="73" height="22" fill="#CCFBF1"/><line x1="690" y1="174" x2="763" y2="174" stroke="#0D9488" stroke-width="1.5"/><line x1="690" y1="196" x2="763" y2="196" stroke="#0D9488" stroke-width="1.5"/>
+<polygon points="763,174 832,174 836,185 832,196 763,196" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="840,174 905,174 909,185 905,196 840,196 836,185" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="872.5" y="182.16400000000002" text-anchor="middle" style="font: 600 10.2px 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Segoe UI', Consolas, monospace, sans-serif; fill: #134E4A;">==&gt;</text><text x="872.5" y="194.364" text-anchor="middle" style="font: 600 10.2px 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Segoe UI', Consolas, monospace, sans-serif; fill: #134E4A;">AES_KEYRx</text>
+<polygon points="913,174 1343,174 1347,185 1343,196 913,196 909,185" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1128" y="188.85" text-anchor="middle" style="font: 600 11px 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Segoe UI', Consolas, monospace, sans-serif; fill: #1E293B;">Idle</text>
+<path d="M 722 170 Q 718 177.5 722 185 Q 726 192.5 722 200 L 729 200 Q 733 192.5 729 185 Q 725 177.5 729 170 Z" fill="#FFFFFF"/>
+<path d="M 722 170 Q 718 177.5 722 185 Q 726 192.5 722 200" fill="none" stroke="#475569" stroke-width="1.4"/>
+<path d="M 729 170 Q 725 177.5 729 185 Q 733 192.5 729 200" fill="none" stroke="#475569" stroke-width="1.4"/>
+<text x="169" y="227" text-anchor="end" class="wd-name">KMOD[1:0]</text>
+<polygon points="183,212 467,212 471,223 467,234 183,234 179,223" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="325" y="226.85" text-anchor="middle" style="font: 600 11px 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Segoe UI', Consolas, monospace, sans-serif; fill: #1E293B;">0x0</text>
+<polygon points="475,212 686,212 690,223 686,234 475,234 471,223" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="580.5" y="226.85" text-anchor="middle" style="font: 600 11px 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Segoe UI', Consolas, monospace, sans-serif; fill: #1E3A8A;">0x2</text>
+<rect x="690" y="212" width="73" height="22" fill="#DBEAFE"/><line x1="690" y1="212" x2="763" y2="212" stroke="#2563EB" stroke-width="1.5"/><line x1="690" y1="234" x2="763" y2="234" stroke="#2563EB" stroke-width="1.5"/>
+<polygon points="767,212 905,212 909,223 905,234 767,234 763,223" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="836" y="226.85" text-anchor="middle" style="font: 600 11px 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Segoe UI', Consolas, monospace, sans-serif; fill: #1E3A8A;">0x2</text>
+<polygon points="913,212 1343,212 1347,223 1343,234 913,234 909,223" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1128" y="226.85" text-anchor="middle" style="font: 600 11px 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Segoe UI', Consolas, monospace, sans-serif; fill: #1E293B;">0x0</text>
+<path d="M 722 208 Q 718 215.5 722 223 Q 726 230.5 722 238 L 729 238 Q 733 230.5 729 223 Q 725 215.5 729 208 Z" fill="#FFFFFF"/>
+<path d="M 722 208 Q 718 215.5 722 223 Q 726 230.5 722 238" fill="none" stroke="#475569" stroke-width="1.4"/>
+<path d="M 729 208 Q 725 215.5 729 223 Q 733 230.5 729 238" fill="none" stroke="#475569" stroke-width="1.4"/>
+<rect x="179" y="242" width="1168" height="38" fill="#F8FAFC" opacity="0.55"/>
+<text x="169" y="265" text-anchor="end" class="wd-name">BUSY (SR)</text>
+<line x1="179" y1="272" x2="471" y2="272" class="wd-wire"/>
+<polyline points="467.5,272 474.5,250 690,250" class="wd-wire"/>
+<line x1="690" y1="250" x2="763" y2="250" class="wd-wire"/>
+<line x1="763" y1="250" x2="836" y2="250" class="wd-wire"/>
+<polyline points="832.5,250 839.5,272 1347,272" class="wd-wire"/>
+<path d="M 722 246 Q 718 253.5 722 261 Q 726 268.5 722 276 L 729 276 Q 733 268.5 729 261 Q 725 253.5 729 246 Z" fill="#FFFFFF"/>
+<path d="M 722 246 Q 718 253.5 722 261 Q 726 268.5 722 276" fill="none" stroke="#475569" stroke-width="1.4"/>
+<path d="M 729 246 Q 725 253.5 729 261 Q 733 268.5 729 276" fill="none" stroke="#475569" stroke-width="1.4"/>
+<text x="169" y="303" text-anchor="end" class="wd-name">KEYVALID</text>
+<line x1="179" y1="310" x2="690" y2="310" class="wd-wire"/>
+<line x1="690" y1="310" x2="763" y2="310" class="wd-wire"/>
+<line x1="763" y1="310" x2="836" y2="310" class="wd-wire"/>
+<polyline points="832.5,310 839.5,288 1347,288" class="wd-wire"/>
+<path d="M 722 284 Q 718 291.5 722 299 Q 726 306.5 722 314 L 729 314 Q 733 306.5 729 299 Q 725 291.5 729 284 Z" fill="#FFFFFF"/>
+<path d="M 722 284 Q 718 291.5 722 299 Q 726 306.5 722 314" fill="none" stroke="#475569" stroke-width="1.4"/>
+<path d="M 729 284 Q 725 291.5 729 299 Q 733 306.5 729 314" fill="none" stroke="#475569" stroke-width="1.4"/>
+<rect x="179" y="318" width="1168" height="38" fill="#F8FAFC" opacity="0.55"/>
+<text x="169" y="341" text-anchor="end" class="wd-name">KEIF</text>
+<line x1="179" y1="348" x2="690" y2="348" class="wd-wire"/>
+<line x1="690" y1="348" x2="763" y2="348" class="wd-wire"/>
+<line x1="763" y1="348" x2="1347" y2="348" class="wd-wire"/>
+<path d="M 722 322 Q 718 329.5 722 337 Q 726 344.5 722 352 L 729 352 Q 733 344.5 729 337 Q 725 329.5 729 322 Z" fill="#FFFFFF"/>
+<path d="M 722 322 Q 718 329.5 722 337 Q 726 344.5 722 352" fill="none" stroke="#475569" stroke-width="1.4"/>
+<path d="M 729 322 Q 725 329.5 729 337 Q 733 344.5 729 352" fill="none" stroke="#475569" stroke-width="1.4"/>
+<text x="169" y="379" text-anchor="end" class="wd-name">KEYVALID(err)</text>
+<line x1="179" y1="386" x2="690" y2="386" class="wd-wire"/>
+<line x1="690" y1="386" x2="763" y2="386" class="wd-wire"/>
+<line x1="763" y1="386" x2="1347" y2="386" class="wd-wire"/>
+<path d="M 722 360 Q 718 367.5 722 375 Q 726 382.5 722 390 L 729 390 Q 733 382.5 729 375 Q 725 367.5 729 360 Z" fill="#FFFFFF"/>
+<path d="M 722 360 Q 718 367.5 722 375 Q 726 382.5 722 390" fill="none" stroke="#475569" stroke-width="1.4"/>
+<path d="M 729 360 Q 725 367.5 729 375 Q 733 382.5 729 390" fill="none" stroke="#475569" stroke-width="1.4"/>
+<rect x="179" y="394" width="1168" height="38" fill="#F8FAFC" opacity="0.55"/>
+<text x="169" y="417" text-anchor="end" class="wd-name">KEIF(err)</text>
+<line x1="179" y1="424" x2="690" y2="424" class="wd-wire"/>
+<line x1="690" y1="424" x2="763" y2="424" class="wd-wire"/>
+<line x1="763" y1="424" x2="836" y2="424" class="wd-wire"/>
+<polyline points="832.5,424 839.5,402 1347,402" class="wd-wire"/>
+<path d="M 722 398 Q 718 405.5 722 413 Q 726 420.5 722 428 L 729 428 Q 733 420.5 729 413 Q 725 405.5 729 398 Z" fill="#FFFFFF"/>
+<path d="M 722 398 Q 718 405.5 722 413 Q 726 420.5 722 428" fill="none" stroke="#475569" stroke-width="1.4"/>
+<path d="M 729 398 Q 725 405.5 729 413 Q 733 420.5 729 428" fill="none" stroke="#475569" stroke-width="1.4"/>
+<text x="169" y="455" text-anchor="end" class="wd-name">aes_it(KEIE=1)</text>
+<line x1="179" y1="462" x2="690" y2="462" class="wd-wire"/>
+<line x1="690" y1="462" x2="763" y2="462" class="wd-wire"/>
+<line x1="763" y1="462" x2="836" y2="462" class="wd-wire"/>
+<polyline points="832.5,462 839.5,440 1347,440" class="wd-wire"/>
+<path d="M 722 436 Q 718 443.5 722 451 Q 726 458.5 722 466 L 729 466 Q 733 458.5 729 451 Q 725 443.5 729 436 Z" fill="#FFFFFF"/>
+<path d="M 722 436 Q 718 443.5 722 451 Q 726 458.5 722 466" fill="none" stroke="#475569" stroke-width="1.4"/>
+<path d="M 729 436 Q 725 443.5 729 451 Q 733 458.5 729 466" fill="none" stroke="#475569" stroke-width="1.4"/>
+<path d="M 872.5 413 Q 860.5 422 872.5 451" fill="none" stroke="#DC2626" stroke-width="1.4" marker-end="url(#wd-arrow-end)"/>
+<rect x="775.085" y="418" width="182.83" height="16" rx="3" fill="#FFFFFF" fill-opacity="0.92" stroke="#FCA5A5" stroke-width="0.8"/><text x="866.5" y="430" text-anchor="middle" class="wd-edge">异常置 KEIF 且锁死 KEYVALID=0</text>
+<line x1="20" y1="474" x2="1347" y2="474" stroke="#E2E8F0" stroke-width="1"/>
+<text x="20" y="490" class="wd-foot">说明: 1. 写 CR(KMOD=0x2) 同拍清 KEYVALID 并置位 BUSY=1（RTL 端口：m_saes_key_req/m_saes_keysize/s_saes_key_*），支持 KEYVALID=1 状态下重新触发 SAES 加载（Suspend/Resume）。</text>
+<text x="20" y="508" class="wd-foot">2. 异常发生时 BUSY 清零但 KEYVALID=0 且 KEIF=1；此时须置位 AES 和 SAES 的 IPRST 复位后重来；BUSY=1 期间静态配置写入被忽略。</text>
+</svg>

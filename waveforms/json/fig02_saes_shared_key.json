@@ -1,0 +1,94 @@
+{
+  "head": {
+    "text": "图 2：SAES 共享密钥硬件加载时序（KMOD=0x2，正常完成 vs. 错误分支）",
+    "tock": 0
+  },
+  "config": {
+    "hscale": 1.4
+  },
+  "signal": [
+    {
+      "name": "阶段划分",
+      "wave": "4...5..|5.3.....",
+      "data": [
+        "配置 KMOD=0x2",
+        "硬件从 SAES 搬运",
+        "搬运完",
+        "加载完成(可切KMOD=0)"
+      ]
+    },
+    {
+      "name": "aes_hclk",
+      "wave": "p......|p......."
+    },
+    {
+      "name": "AHB_Access",
+      "wave": "4...9..|9.3..4..",
+      "data": [
+        "W:CR(KEYSIZE,\nKMOD=0x2)",
+        "轮询 R:SR ...",
+        "轮询",
+        "R:SR->KV=1",
+        "W:CR(KMOD=0,\nEN=1)"
+      ]
+    },
+    {
+      "name": "SharedKeyBus",
+      "wave": "9...6..|.69.....",
+      "data": [
+        "Idle",
+        "SAES_KEYRx ==>",
+        "==> AES_KEYRx",
+        "Idle"
+      ]
+    },
+    {
+      "name": "KMOD[1:0]",
+      "wave": "9...4..|4.9.....",
+      "data": [
+        "0x0",
+        "0x2",
+        "0x2",
+        "0x0"
+      ]
+    },
+    {
+      "name": "BUSY (SR)",
+      "wave": "0...1..|.0......"
+    },
+    [
+      "正常分支",
+      {
+        "name": "KEYVALID",
+        "wave": "0......|.1......"
+      },
+      {
+        "name": "KEIF",
+        "wave": "0......|........"
+      }
+    ],
+    [
+      "异常分支",
+      {
+        "name": "KEYVALID(err)",
+        "wave": "0......|........"
+      },
+      {
+        "name": "KEIF(err)",
+        "wave": "0......|.1......",
+        "node": ".........a......"
+      },
+      {
+        "name": "aes_it(KEIE=1)",
+        "wave": "0......|.1......",
+        "node": ".........b......"
+      }
+    ]
+  ],
+  "edge": [
+    "a->b 异常置 KEIF 且锁死 KEYVALID=0"
+  ],
+  "foot": {
+    "text": "说明: 1. 写 CR(KMOD=0x2) 同拍清 KEYVALID 并置位 BUSY=1（RTL 端口：m_saes_key_req/m_saes_keysize/s_saes_key_*），支持 KEYVALID=1 状态下重新触发 SAES 加载（Suspend/Resume）。\n2. 异常发生时 BUSY 清零但 KEYVALID=0 且 KEIF=1；此时须置位 AES 和 SAES 的 IPRST 复位后重来；BUSY=1 期间静态配置写入被忽略。"
+  }
+}

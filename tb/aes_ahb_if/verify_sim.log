@@ -1,0 +1,13 @@
+﻿--- Running TC1: Reset & Idle Checks ---
+--- Running TC2: Back-to-Back Pipelined R/W ---
+--- Running TC3: IDLE/BUSY/hsel=0/hready=0 Masking ---
+--- Running TC4: Multi-Cycle s_reg_ready=0 & DOUTR Anti-Reentrancy ---
+--- Running TC5: Full Coverage Illegal Accesses (2-Cycle ERROR) ---
+--- Running TC6: ST_ERR2 Back-to-Back Pipelined Transitions ---
+--- Running TC7: Mid-Transfer Async Reset Recovery ---
+--- Running TC8: Parameterized AHB_ADDR_W=32 Check ---
+============================================================
+Verification Summary: pass_checks=222, err_cnt=0
+============================================================
+[FINISH] PASS
+tb/aes_ahb_if/aes_ahb_if_verify_tb.sv:992: $finish called at 2855000 (1ps)

@@ -1,0 +1,84 @@
+{
+  "head": {
+    "text": "图 9A：CCM 模式 —— 第 1 段与第 2 段：Init（GCMPH=0x0）+ Header（GCMPH=0x1）",
+    "tock": 0
+  },
+  "config": {
+    "hscale": 1.35
+  },
+  "signal": [
+    {
+      "name": "阶段划分",
+      "wave": "4...5.|5342.5|53.",
+      "data": [
+        "CCM Init 配置",
+        "首掩码13/17",
+        "完",
+        "清CCF",
+        "Hdr",
+        "B1..Bu输入",
+        "13/17",
+        "完",
+        "清CCF"
+      ]
+    },
+    {
+      "name": "aes_hclk",
+      "wave": "p.....|p.....|p.."
+    },
+    {
+      "name": "AHB_Access",
+      "wave": "46449.|9342.9|93.",
+      "data": [
+        "CR:CHMOD=4\nPH=0",
+        "IVR=B0\nTab389",
+        "KEYR",
+        "EN=1",
+        "轮询",
+        "轮询",
+        "W:ICR\nCCF",
+        "PH=1\nEN=1",
+        "DINR x4\nB1..Bu",
+        "轮询",
+        "轮询",
+        "W:ICR\nCCF"
+      ]
+    },
+    {
+      "name": "GCMPH[1:0]",
+      "wave": "6.....|.64...|...",
+      "data": [
+        "0x0 (CCM Init)",
+        "完",
+        "0x1 (CCM Header Phase)"
+      ]
+    },
+    {
+      "name": "EN (CR)",
+      "wave": "0..1..|101...|...",
+      "node": "........a........"
+    },
+    {
+      "name": "BUSY (SR)",
+      "wave": "0..1..|10...1|10."
+    },
+    {
+      "name": "CCF (ISR)",
+      "wave": "0.....|010...|010",
+      "node": "........b........"
+    },
+    {
+      "name": "AES_DOUTR",
+      "wave": "8.....|......|...",
+      "data": [
+        "Init 与 Header 阶段均不读 AES_DOUTR"
+      ]
+    }
+  ],
+  "edge": [
+    "a~>b 硬件自动清零 EN!"
+  ],
+  "foot": {
+    "text": "说明: 1. 本 RTL 实测 BUSY=1 延迟: CCM Init 13/17 clk（RM0481 标称 63/87 clk），Header 13/17 clk（RM0481 标称 55/79 clk）。若 Len(A)=0 可跳过 Header。"
+  }
+}

@@ -1,0 +1,2 @@
+[FINISH] PASS
+tb_reset_basic.sv:58: $finish called at 1345100 (1ps)

@@ -1,0 +1,2 @@
+[FINISH] PASS
+tb_error_inject_ahb_reg.sv:98: $finish called at 2535100 (1ps)

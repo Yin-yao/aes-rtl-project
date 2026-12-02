@@ -1,0 +1,1 @@
+sti_dma.sv:155: warning: @* is sensitive to all 16 words in array 'out_buf'.

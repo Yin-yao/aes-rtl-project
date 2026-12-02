@@ -1,0 +1,2 @@
+[FINISH] PASS
+tb_basic_ecb_cbc.sv:105: $finish called at 5725100 (1ps)

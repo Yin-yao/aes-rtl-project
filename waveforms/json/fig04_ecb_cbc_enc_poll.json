@@ -1,0 +1,71 @@
+{
+  "head": {
+    "text": "图 4：ECB / CBC 加密模式 —— CPU 轮询方式（两块连续处理）",
+    "tock": 0
+  },
+  "config": {
+    "hscale": 1.35
+  },
+  "signal": [
+    {
+      "name": "阶段划分",
+      "wave": "4..2.5.|53..2.5|53.",
+      "data": [
+        "配置&使能",
+        "块1输入",
+        "计算(13/17)",
+        "完",
+        "块1输出&清CCF",
+        "块2输入",
+        "13/17",
+        "完",
+        "块2输出&关EN"
+      ]
+    },
+    {
+      "name": "aes_hclk",
+      "wave": "p......|p......|p.."
+    },
+    {
+      "name": "AHB_Access",
+      "wave": "4..2.9.|93.42.9|934",
+      "data": [
+        "W:CR,IVR(CBC),\nKEYR, EN=1",
+        "W:DINR x4\nP1:W3..W0",
+        "轮询\nR:SR/ISR",
+        "轮询",
+        "R:DOUTR x4\nC1:W3..W0",
+        "W:ICR\nCCF=1",
+        "W:DINR x4\nP2:W3..W0",
+        "轮询",
+        "轮询",
+        "R:DOUT\nx4",
+        "W:CR\nEN=0"
+      ]
+    },
+    {
+      "name": "EN (CR)",
+      "wave": "0.1....|.......|..0"
+    },
+    {
+      "name": "BUSY (SR)",
+      "wave": "0....1.|10...1.|10."
+    },
+    {
+      "name": "CCF (ISR)",
+      "wave": "0......|01..0..|01."
+    },
+    {
+      "name": "AES_IVRx(CBC)",
+      "wave": "6......|.6.....|.6.",
+      "data": [
+        "初始 IVI 值",
+        "更新为 C1 (供块2链接)",
+        "更新为 C2"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "说明: 1. 本 RTL 实测 BUSY=1 延迟为 13 clk (128-bit) / 17 clk (256-bit)（RM0481 手册标称 51/75 clk）。\n2. ECB 模式跳过写 AES_IVRx 且不更新 IVRx；CBC 模式每块计算完成自动用密文更新 AES_IVRx。"
+  }
+}

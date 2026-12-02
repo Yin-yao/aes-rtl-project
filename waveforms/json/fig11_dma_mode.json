@@ -1,0 +1,91 @@
+{
+  "head": {
+    "text": "图 11：双通道 DMA 自动数据流模式（DMAINEN=1, DMAOUTEN=1）及停止时序",
+    "tock": 0
+  },
+  "config": {
+    "hscale": 1.35
+  },
+  "signal": [
+    {
+      "name": "阶段划分",
+      "wave": "4.6...5|56...6..8...",
+      "data": [
+        "使能DMA",
+        "块1 DMA输入(4xSingle)",
+        "算",
+        "完",
+        "块1 DMA输出(4xSingle)",
+        "块2自动输入",
+        "停止DMA"
+      ]
+    },
+    {
+      "name": "aes_hclk",
+      "wave": "p......|p..........."
+    },
+    {
+      "name": "AHB_Access",
+      "wave": "4.66669|966666698...",
+      "data": [
+        "W:CR(EN=1,\nDMAIN=1,OUT=1)",
+        "DMA写\nW3",
+        "DMA写\nW2",
+        "DMA写\nW1",
+        "DMA写\nW0",
+        "计算中",
+        "完",
+        "DMA读\nW3",
+        "DMA读\nW2",
+        "DMA读\nW1",
+        "DMA读\nW0",
+        "DMA写\n块2W3",
+        "DMA写\n块2W2",
+        "写CR",
+        "W:CR(DMAIN=0,\nDMAOUT=0或EN=0)"
+      ]
+    },
+    {
+      "name": "DMAINEN / OUTEN",
+      "wave": "0.1....|........0...",
+      "node": "................a..."
+    },
+    {
+      "name": "aes_in_dma",
+      "wave": "0.33330|0......330..",
+      "data": [
+        "Req1",
+        "Req2",
+        "Req3",
+        "Req4",
+        "Req1",
+        "Req2"
+      ],
+      "node": ".................b.."
+    },
+    {
+      "name": "BUSY (SR)",
+      "wave": "0.....1|10.........."
+    },
+    {
+      "name": "aes_out_dma",
+      "wave": "0......|033330......",
+      "data": [
+        "Req1",
+        "Req2",
+        "Req3",
+        "Req4"
+      ]
+    },
+    {
+      "name": "CCF (ISR)",
+      "wave": "0......|01.........."
+    }
+  ],
+  "edge": [
+    "a~>b 立即撤销所有DMA请求!"
+  ],
+  "foot": {
+    "text": "说明: 1. DMA 仅支持 Single transfer（RTL 端口：m_dma_in_req/s_dma_in_ack、m_dma_out_req/s_dma_out_ack）；DMAOUTEN=1 时 CCF 保持高电平且无使用意义，仅在切回软件模式时需写 AES_ICR.CCF=1 清除。\n2. DMA 模式下不支持 Suspend/Resume；且 GCM加密/CCM解密 的补零末块不得由 DMA 搬运，须改由 CPU 轮询配置 NPBLB 后处理。"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "head": {
+    "text": "图 7D：GCM 模式 —— 第 4 段：Final 阶段（GCMPH=0x3，生成认证标签 Tag）",
+    "tock": 0
+  },
+  "config": {
+    "hscale": 1.4
+  },
+  "signal": [
+    {
+      "name": "阶段划分",
+      "wave": "4.2.....5|53....",
+      "data": [
+        "切Final",
+        "写长度块 (不经Swap!)",
+        "31/35",
+        "完",
+        "读Tag(经Swap) & 结束"
+      ]
+    },
+    {
+      "name": "aes_hclk",
+      "wave": "p.......|p......"
+    },
+    {
+      "name": "AHB_Access",
+      "wave": "4.22229.|93..44.",
+      "data": [
+        "W:CR(PH=3)\n严禁清EN!",
+        "DINR\nLenA_H",
+        "DINR\nLenA_L",
+        "DINR\nLenC_H",
+        "DINR\nLenC_L",
+        "轮询",
+        "轮询",
+        "R:DOUTR x4\nTag:W3..W0",
+        "W:ICR\nCCF=1",
+        "W:CR\nEN=0"
+      ]
+    },
+    {
+      "name": "GCMPH[1:0]",
+      "wave": "46......|.......",
+      "data": [
+        "0x2",
+        "0x3 (Final Phase)"
+      ]
+    },
+    {
+      "name": "EN (CR)",
+      "wave": "1.......|.....0."
+    },
+    {
+      "name": "BUSY (SR)",
+      "wave": "0.....1.|10....."
+    },
+    {
+      "name": "CCF (ISR)",
+      "wave": "0.......|01..0.."
+    },
+    {
+      "name": "内部Counter",
+      "wave": "6.......|.......",
+      "data": [
+        "硬件自动使用 ICB (Counter = 0x1) 加密掩码 S"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "说明: 1. 写 DINR 顺序: 字1=Len(A)[63:32], 字2=Len(A)[31:0], 字3=Len(C)[63:32], 字4=Len(C)[31:0] (单位: bit，不经 DATATYPE 交换)。\n2. 从 DOUTR 读出的 128-bit Tag 会应用 DATATYPE 交换；本 RTL 实测 BUSY=1 延迟: 31 clk (128b) / 35 clk (256b)（RM0481 手册标称 59/75 clk）。"
+  }
+}

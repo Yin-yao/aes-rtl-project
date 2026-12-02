@@ -1,0 +1,89 @@
+{
+  "head": {
+    "text": "图 7C：GCM 模式 —— 第 3 段：Payload 阶段（GCMPH=0x2，含末块 NPBLB 配置）",
+    "tock": 0
+  },
+  "config": {
+    "hscale": 1.35
+  },
+  "signal": [
+    {
+      "name": "阶段划分",
+      "wave": "4.2.5.|53.72.5|53.",
+      "data": [
+        "切Payload",
+        "块1输入",
+        "31/35",
+        "完",
+        "块1输出",
+        "设NPBLB",
+        "末块补0",
+        "31/35",
+        "完",
+        "末块输出"
+      ]
+    },
+    {
+      "name": "aes_hclk",
+      "wave": "p.....|p......|p.."
+    },
+    {
+      "name": "AHB_Access",
+      "wave": "4.2.9.|93472.9|934",
+      "data": [
+        "W:CR(PH=2)\n保持EN=1!",
+        "W:DINR x4\nP1/C1",
+        "轮询",
+        "轮询",
+        "R:DOUT\nC1/P1",
+        "W:ICR\nCCF",
+        "W:CR\nNPBLB",
+        "W:DINR\n末块+0",
+        "轮询",
+        "轮询",
+        "R:DOUT\n丢弃尾0",
+        "W:ICR\nCCF"
+      ]
+    },
+    {
+      "name": "GCMPH[1:0]",
+      "wave": "46....|.......|...",
+      "data": [
+        "0x1",
+        "0x2 (Payload Phase)"
+      ]
+    },
+    {
+      "name": "NPBLB[3:0]",
+      "wave": "9.....|...7...|...",
+      "data": [
+        "0x0",
+        "0x1..0xF (仅加密非满块时配置)"
+      ]
+    },
+    {
+      "name": "EN (CR)",
+      "wave": "1.....|.......|..."
+    },
+    {
+      "name": "BUSY (SR)",
+      "wave": "0...1.|10....1|10."
+    },
+    {
+      "name": "CCF (ISR)",
+      "wave": "0.....|010....|010"
+    },
+    {
+      "name": "AES_IVR0",
+      "wave": "6.....|.6.....|.6.",
+      "data": [
+        "0x0000_0002",
+        "0x0000_0003",
+        "0x0000_0004"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "说明: 1. 本 RTL 实测 Payload BUSY=1 延迟: 128-bit 为 31 clk，256-bit 为 35 clk（AES 与 8-bit/拍 GHASH 串行，RM0481 手册标称 51/75 clk）；每块后 Counter(IVR0) 自动 +1。\n2. GCM 加密末块若不足 16B，未先写 NPBLB[3:0] 将导致最终 Tag 错误；离开 Payload 阶段进入 Final 时不可清 EN。"
+  }
+}
